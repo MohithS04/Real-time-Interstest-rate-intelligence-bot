@@ -1,0 +1,289 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Financial Bot - Real-Time US Rates & Insights</title>
+    <link rel="stylesheet" href="styles.css" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="container header-content">
+        <div class="brand">
+          <span class="brand-mark">FB</span>
+          <div>
+            <h1>Financial Bot</h1>
+            <p>Real-time rates and finance intelligence</p>
+          </div>
+        </div>
+        <nav class="nav-links">
+          <a href="#map">Map</a>
+          <a href="#rates">Rates</a>
+          <a href="#snapshot">Snapshot</a>
+          <a href="#bot">Bot</a>
+          <a href="#insights">Insights</a>
+          <a href="#resources">Resources</a>
+        </nav>
+      </div>
+    </header>
+
+    <main>
+      <section class="hero">
+        <div class="container hero-grid">
+          <div>
+            <h2>Track 2026 state interest rates and live finance signals.</h2>
+            <p>
+              This financial bot combines real-time data feeds with curated insights on
+              lending, credit cards, and institutional investment trends across the
+              United States.
+            </p>
+            <div class="hero-actions">
+              <a class="btn primary" href="#rates">Explore Rates</a>
+              <a class="btn ghost" href="#bot">Ask the Bot</a>
+            </div>
+          </div>
+          <div class="hero-card">
+            <h3>Live Pulse</h3>
+            <p>Updated every 5 minutes once your API is connected.</p>
+            <div class="pulse-grid" id="pulseGrid">
+              <div class="pulse-item">
+                <span class="label">Fed Funds</span>
+                <span class="value" data-indicator="fedFunds">--</span>
+              </div>
+              <div class="pulse-item">
+                <span class="label">10Y Treasury</span>
+                <span class="value" data-indicator="treasury10y">--</span>
+              </div>
+              <div class="pulse-item">
+                <span class="label">30Y Mortgage</span>
+                <span class="value" data-indicator="mortgage30y">--</span>
+              </div>
+              <div class="pulse-item">
+                <span class="label">Prime Rate</span>
+                <span class="value" data-indicator="primeRate">--</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="rates" class="section">
+        <div class="container">
+          <div class="section-header">
+            <div>
+              <h2>Real-Time Interest Rates by State (2026)</h2>
+              <p>
+                Filter by state to see the latest average consumer interest rates. Wire
+                your preferred API in <code>app.js</code> to enable live data.
+              </p>
+            </div>
+            <div class="last-updated">
+              <span>Last updated:</span>
+              <strong id="lastUpdated">--</strong>
+            </div>
+          </div>
+          <div class="rates-controls">
+            <input
+              type="text"
+              id="stateSearch"
+              placeholder="Search by state name"
+              aria-label="Search by state name"
+            />
+            <button id="refreshRates" class="btn ghost">Refresh Rates</button>
+          </div>
+          <div class="rates-table-wrapper">
+            <table class="rates-table">
+              <thead>
+                <tr>
+                  <th>State</th>
+                  <th>Avg Interest Rate</th>
+                  <th>Trend</th>
+                </tr>
+              </thead>
+              <tbody id="ratesTableBody"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <section id="map" class="section alt">
+        <div class="container">
+          <div class="section-header">
+            <div>
+              <h2>United States Rate Map</h2>
+              <p>
+                Click any state tile to filter the table and see its latest interest
+                rate.
+              </p>
+            </div>
+          </div>
+          <div class="map-panel">
+            <div class="map-visual">
+              <svg
+                id="usTopoMap"
+                class="us-topo-map"
+                viewBox="0 0 960 600"
+                role="img"
+                aria-label="United States topo map"
+              ></svg>
+            </div>
+            <div class="map-detail">
+              <h3 id="mapStateName">Select a state</h3>
+              <p id="mapStateRate">Click a state to see the latest rate.</p>
+              <p class="map-hint">Tip: you can still use the search box.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="snapshot" class="section alt">
+        <div class="container">
+          <div class="section-header">
+            <div>
+              <h2>Live Financial Snapshot</h2>
+              <p>
+                Quick indicators for rates, inflation expectations, and credit
+                conditions. These values are pulled from your configured market data
+                feed.
+              </p>
+            </div>
+          </div>
+          <div class="snapshot-grid" id="snapshotGrid"></div>
+        </div>
+      </section>
+
+      <section id="bot" class="section">
+        <div class="container">
+          <div class="section-header">
+            <div>
+              <h2>Financial Bot Assistant</h2>
+              <p>
+                Ask about state rates, credit card mechanics, or institutional finance
+                trends. The bot uses live state data when connected.
+              </p>
+            </div>
+          </div>
+          <div class="bot-panel">
+            <textarea
+              id="botInput"
+              rows="3"
+              placeholder="Example: What is the rate in California? How do rewards cards work?"
+            ></textarea>
+            <button id="botSend" class="btn primary">Ask the Bot</button>
+            <div class="bot-response" id="botResponse">
+              <p>Ask a question to get started.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="insights" class="section alt">
+        <div class="container">
+          <div class="section-header">
+            <div>
+              <h2>2026 Finance Insights Blog</h2>
+              <p>
+                Research-backed perspectives on what financial institutions prioritize
+                today, how credit cards function across providers, and how capital flows
+                into global markets.
+              </p>
+            </div>
+          </div>
+          <div class="blog-grid">
+            <article class="blog-card">
+              <h3>What Financial Institutions Focus On in 2026</h3>
+              <ul>
+                <li>Liquidity management and stress testing for rapid rate shifts.</li>
+                <li>Credit risk analytics powered by real-time borrower data.</li>
+                <li>Customer retention through bundled savings and lending products.</li>
+                <li>Regulatory reporting with automated compliance tooling.</li>
+                <li>Operational resilience, cybersecurity, and fraud prevention.</li>
+              </ul>
+            </article>
+            <article class="blog-card">
+              <h3>How Credit Card Systems Work Across Institutions</h3>
+              <ul>
+                <li>Issuers set underwriting rules and credit limits.</li>
+                <li>Networks route transactions, settle funds, and manage disputes.</li>
+                <li>Acquirers connect merchants and handle authorization.</li>
+                <li>Interchange and fee structures vary by card type and risk.</li>
+                <li>Rewards models are funded by interchange and interest margins.</li>
+              </ul>
+            </article>
+            <article class="blog-card">
+              <h3>How US Institutions Invest in Stocks and World Trade</h3>
+              <ul>
+                <li>Portfolio diversification across equities, fixed income, and FX.</li>
+                <li>Macro signals guide allocation between domestic and global markets.</li>
+                <li>Trade finance supports cross-border supply chains and exporters.</li>
+                <li>Risk hedging through derivatives and structured products.</li>
+                <li>ESG mandates influence capital deployment in 2026.</li>
+              </ul>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section id="resources" class="section">
+        <div class="container">
+          <div class="section-header">
+            <div>
+              <h2>Official Financial Resources</h2>
+              <p>
+                Quick links to agencies and institutions for policy updates and market
+                references.
+              </p>
+            </div>
+          </div>
+          <div class="resource-grid">
+            <a href="https://www.federalreserve.gov" target="_blank" rel="noreferrer">
+              Federal Reserve
+            </a>
+            <a href="https://www.fdic.gov" target="_blank" rel="noreferrer">
+              FDIC
+            </a>
+            <a href="https://www.consumerfinance.gov" target="_blank" rel="noreferrer">
+              CFPB
+            </a>
+            <a href="https://www.sec.gov" target="_blank" rel="noreferrer">
+              SEC
+            </a>
+            <a href="https://www.finra.org" target="_blank" rel="noreferrer">
+              FINRA
+            </a>
+            <a href="https://www.occ.treas.gov" target="_blank" rel="noreferrer">
+              OCC
+            </a>
+            <a href="https://www.chase.com" target="_blank" rel="noreferrer">
+              JPMorgan Chase
+            </a>
+            <a href="https://www.bankofamerica.com" target="_blank" rel="noreferrer">
+              Bank of America
+            </a>
+            <a href="https://www.citi.com" target="_blank" rel="noreferrer">
+              Citi
+            </a>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container footer-content">
+        <p>Financial Bot • Real-time US finance insights for 2026</p>
+        <span>Connect your APIs in <code>app.js</code> to enable live data.</span>
+      </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/d3@7"></script>
+    <script src="https://cdn.jsdelivr.net/npm/topojson-client@3"></script>
+    <script src="app.js"></script>
+  </body>
+</html>
+
